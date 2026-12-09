@@ -17,16 +17,18 @@ export async function POST(req: NextRequest) {
   "items": [
     {
       "name": "品項名稱",
-      "price": 單價（每一個/每一件的價格，台幣數字；折扣/COUPON 行填負數總折扣金額），
-      "quantity": 數量（整數，預設1）,
+      "price": 每一件的單價（台幣數字；折扣/COUPON 行填負數，如折扣 -40 元則填 -40），
+      "quantity": 購買數量（整數，預設1；收據顯示 ×N 則填 N），
       "category": "食物或食物且消耗品或用品或用品且消耗品"
     }
   ]
 }
 
 重要規則：
-- price 是「整行金額」（該行在收據上的實際金額），不是單價。若收據顯示「×4 $196」，則 price=196、quantity=4。
-- quantity 是實際購入數量（收據上顯示的 ×N），若無標示則填 1。
+- price 是「每一件的單價」，不是整行金額。整行金額由 price × quantity 計算。
+  - 範例：收據顯示「洗衣精 $122 ×2」→ price=122、quantity=2（整行金額 $244）。
+  - 範例：收據顯示「餅乾 ×7 $21」→ price=21、quantity=7（整行金額 $147）。
+- quantity 是購買數量（收據上顯示的 ×N），若無標示填 1。
 - 折扣、COUPON、促銷回饋請保留為獨立品項，price 填負數（例如折扣 -40 元則 price=-40, quantity=1），不要直接修改其他品項的金額。
 
 分類規則（四選一，必須完全一致）：
