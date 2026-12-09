@@ -449,6 +449,11 @@ export function ReceiptScanDialog({
                             <p className={`text-xs ${item.price < 0 ? 'text-red-400' : 'text-gray-400'}`}>
                               原價 ${item.price}{item.quantity > 1 && ` × ${item.quantity}`}
                             </p>
+                            <button
+                              onClick={() => setItems(prev => prev.map((it, i) => i === idx ? { ...it, price: -it.price } : it))}
+                              className="text-xs text-gray-300 hover:text-red-400 transition-colors"
+                              title="切換正/負（折扣行）"
+                            >±</button>
                             {myDiscounts.length > 0 && (
                               <>
                                 <span className="text-xs text-gray-300">→</span>
