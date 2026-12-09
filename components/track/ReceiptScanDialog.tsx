@@ -327,16 +327,16 @@ export function ReceiptScanDialog({
   const foodTotalCalc = items.reduce((s, item, i) => {
     if (isAbsorbedDiscount(i)) return s
     if (item.category !== '食物' && item.category !== '食物且消耗品') return s
-    return s + effectivePrice(i) * item.quantity
+    return s + effectivePrice(i)
   }, 0)
   const goodsTotalCalc = items.reduce((s, item, i) => {
     if (isAbsorbedDiscount(i)) return s
     if (item.category !== '用品' && item.category !== '用品且消耗品') return s
-    return s + effectivePrice(i) * item.quantity
+    return s + effectivePrice(i)
   }, 0)
   const unassignedDiscountTotal = discountIndices
     .filter(i => discountTarget[i] == null)
-    .reduce((s, i) => s + items[i].price * items[i].quantity, 0)
+    .reduce((s, i) => s + items[i].price, 0)
   const consumableCount = items.filter((item, i) => !isDiscountRow(i) && isConsumable(item.category)).length
   const linkedCount = Object.keys(linkedProduct).length
   const savedRowCount = items.filter((_, i) => !isAbsorbedDiscount(i)).length
@@ -446,7 +446,7 @@ export function ReceiptScanDialog({
                           </div>
                           <div className="flex items-center gap-2 mt-0.5">
                             <p className={`text-xs ${item.price < 0 ? 'text-red-400' : 'text-gray-400'}`}>
-                              原價 ${item.price}{item.quantity > 1 && ` × ${item.quantity}`}
+                              原價 ${item.price}{item.quantity > 1 && <span className="text-gray-300">（×{item.quantity} 件）</span>}
                             </p>
                             {myDiscounts.length > 0 && (
                               <>

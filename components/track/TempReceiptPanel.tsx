@@ -163,9 +163,9 @@ export function TempReceiptPanel({
 
   // Totals always use all items regardless of filter
   const foodTotal = items.filter(i => FOOD_CATS.includes(i.category))
-    .reduce((s, i) => s + i.price * i.quantity, 0)
+    .reduce((s, i) => s + i.price, 0)
   const goodsTotal = items.filter(i => GOODS_CATS.includes(i.category))
-    .reduce((s, i) => s + i.price * i.quantity, 0)
+    .reduce((s, i) => s + i.price, 0)
 
   const displayed = (() => {
     if (filter === '食') return items.filter(i => FOOD_CATS.includes(i.category))
@@ -227,9 +227,9 @@ export function TempReceiptPanel({
               {items.length === 0 ? '沒有待處理明細' : '此分類無項目'}
             </div>
           ) : groups.map(group => {
-            const groupFood  = group.items.filter(i => FOOD_CATS.includes(i.category)).reduce((s, i) => s + i.price * i.quantity, 0)
-            const groupGoods = group.items.filter(i => GOODS_CATS.includes(i.category)).reduce((s, i) => s + i.price * i.quantity, 0)
-            const groupTotal = group.items.reduce((s, i) => s + i.price * i.quantity, 0)
+            const groupFood  = group.items.filter(i => FOOD_CATS.includes(i.category)).reduce((s, i) => s + i.price, 0)
+            const groupGoods = group.items.filter(i => GOODS_CATS.includes(i.category)).reduce((s, i) => s + i.price, 0)
+            const groupTotal = group.items.reduce((s, i) => s + i.price, 0)
             return (
               <div key={group.key}>
                 <div className="flex items-start gap-2 mb-2">

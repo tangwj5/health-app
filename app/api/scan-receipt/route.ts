@@ -25,8 +25,8 @@ export async function POST(req: NextRequest) {
 }
 
 重要規則：
-- price 是「整行金額」（該行在收據上的實際金額），不是單價。若收據顯示「×4 $196」，則 price=196、quantity=1。
-- quantity 永遠填 1，不需記錄購入件數。
+- price 是「整行金額」（該行在收據上的實際金額），不是單價。若收據顯示「×4 $196」，則 price=196、quantity=4。
+- quantity 是實際購入數量（收據上顯示的 ×N），若無標示則填 1。
 - 折扣、COUPON、促銷回饋請保留為獨立品項，price 填負數（例如折扣 -40 元則 price=-40, quantity=1），不要直接修改其他品項的金額。
 
 分類規則（四選一，必須完全一致）：
